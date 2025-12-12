@@ -1,0 +1,55 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+	<div class="my-4">{{ title }}</div>
+	<div class="card mt-4" style="width: 18rem;">
+		<div class="card-header">Flight Details</div>
+		<div class="card-body">
+			<ul>
+				{% set airline = frappe.db.get_value('Airplane', airplane, ['airline']) %}
+				<li class="small text-muted">Airline: {{ airline }}</li>
+				<li class="small text-muted">{{ source_airport_code }}
+					<svg class="icon icon-xs">
+						<use href="#icon-arrow-right"></use>
+					</svg>
+					{{ destination_airport_code }}</li>
+				<li class="small text-muted">{{ frappe.utils.format_date(date_of_departure) }}
+					- {{ time_of_departure }}</li>
+				<li class="small text-muted">
+					Duration: {{ frappe.utils.format_duration(doc.duration) }}</li>
+			</ul>
+			<button onclick="window.location.href='book-flight-ticket/new?$flight={{ name }}'" class="btn btn-primary btn-block"
+			   id="bookBtn">Book Flight</button>
+		</div>
+	</div>
+	<script>
+		window.csrf_token = '{{ csrf_token }}';
+		window.onload = function () {
+			{#frappe.call({
+				//Ne fonctionne plus ?
+			});#}
+			const csrf_token = frappe.csrf_token || '{{ csrf_token }}';
+			fetch(`/api/method/airplane_mode.airplane_mode.doctype.airplane_flight.airplane_flight.check_capacity`, {
+				method: 'POST',
+				headers: {
+					'Content-Type': 'application/json',
+					'X-Frappe-CSRF-Token': csrf_token
+				},
+				body: JSON.stringify({
+					flight: '{{ name }}'
+				})
+			})
+				.then(response => response.json())
+				.then(response => {
+					console.log(response.message);
+					const btn = document.getElementById('bookBtn');
+					if (response.message && response.message.disabled) {
+						btn.disabled = true;
+						btn.innerText = 'Flight Full';
+					}
+				});
+		};
+	</script>
+{% endblock %}
+
+<!-- this is a sample default web page template -->

@@ -1,0 +1,14 @@
+<div>
+
+	<div class="card mt-4" style="width: 100%;">
+		<div class="card-body">
+				{% set airline = frappe.db.get_value('Airplane', airplane, ['airline']) %}
+				<div class="font-weight-bold">{{ airline }}</div>
+				<div class="small text-muted">{{ source_airport_code }} <svg class="icon icon-xs"><use href="#icon-arrow-right"></use></svg> {{ destination_airport_code }}</div>
+				<div class="small text-muted">{{ frappe.utils.format_date(date_of_departure) }} | {{ time_of_departure }} | {{ frappe.utils.format_duration(doc.duration)
+ }}</div>
+			<a href="{{ doc.route }}" class="btn btn-primary mt-4">View Flight</a>
+		</div>
+	</div>
+</div>
+<!-- this is a sample default list template -->

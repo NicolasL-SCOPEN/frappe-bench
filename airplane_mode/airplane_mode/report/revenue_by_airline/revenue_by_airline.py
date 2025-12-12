@@ -17,7 +17,7 @@ def get_columns():
 	columns = [
 		{
 			"fieldname": "airlines",
-			"label": "Airline",
+			"label": "Airlines",
 			"fieldtype": "Link",
 			"options": "Airline",
 			"width": 150
@@ -49,34 +49,30 @@ def get_data(filters):
 			 .on(airplane_ticket.flight == airplane_flight.name)
 			 .groupby(airline.name)
 			 )
-	print(str(query))
-	result = query.run(as_dict=False)
+	result = query.run(as_dict=True)
 	return result
 
-
-# return query.run(as_dict=True)
 
 def get_chart_data(data):
 	labels = []
 	values = []
 
-	# Extraire les labels et valeurs de vos données
 	for row in data:
-		labels.append(row)  # Ajustez l'index selon votre structure
-		values.append(row)  # Ajustez l'index selon votre structure
+		labels.append(row.airlines)
+		values.append(row.total_revenue)
 
 	chart = {
 		"data": {
 			"labels": labels,
 			"datasets": [
 				{
-					"name": "Nom de votre dataset",
+					"name": "Total Revenue",
 					"values": values
 				}
 			]
 		},
-		"type": "donut",  # Type de graphique
-		"colors": ["#7cd6fd", "#743ee2", "#5e64ff", "#ff5858", "#ffa00a"]  # Optionnel
+		"type": "donut",
+		"colors": ["#7cd6fd", "#743ee2", "#5e64ff", "#ff5858", "#ffa00a"]
 	}
 
 	return chart

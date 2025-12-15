@@ -1,0 +1,14 @@
+<div>
+
+	<div class="card mt-4" style="width: 100%;">
+		<div class="card-body">
+			{% set shop_contract, shop_category, physical_shop = frappe.db.get_value('Shop Contract', shop_contract, ['shop_name', 'shop_category', 'physical_shop']) %}
+			{% set shop, floor = frappe.db.get_value('Shop', physical_shop, ['shop_name', 'floor']) %}
+
+			<div><span class="font-weight-bold">{{ shop_name }}</span> <span class="small text-muted">{{ doc.physical_shop }}</span></div>
+			<div><span class="small">{{ shop_category }}</span></div>
+			<div><span class="small text-muted">{{ floor }} floor</span></div>
+			<a href="{{ doc.route }}" class="btn btn-primary mt-4">View shop</a>
+		</div>
+	</div>
+</div>

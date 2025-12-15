@@ -1,0 +1,120 @@
+{
+ "actions": [],
+ "allow_guest_to_view": 1,
+ "allow_rename": 1,
+ "autoname": "format:{physical_shop}-{tenant}-{shop_name}-{##}",
+ "creation": "2025-12-12 14:40:35.665788",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "contract_details_tab",
+  "tenant",
+  "shop_name",
+  "shop_category",
+  "physical_shop",
+  "contract_details_section",
+  "rent_amount",
+  "expiration_date",
+  "route",
+  "is_published"
+ ],
+ "fields": [
+  {
+   "fieldname": "contract_details_tab",
+   "fieldtype": "Tab Break",
+   "label": "Contract details"
+  },
+  {
+   "fetch_from": "physical_shop.rent_amount",
+   "fieldname": "rent_amount",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Rent amount",
+   "non_negative": 1,
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "expiration_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Expiration date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "shop_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Shop name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "tenant",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Tenant",
+   "options": "Tenant information",
+   "reqd": 1
+  },
+  {
+   "fieldname": "contract_details_section",
+   "fieldtype": "Section Break",
+   "label": "Contract details"
+  },
+  {
+   "fieldname": "shop_category",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Shop category",
+   "options": "Shop type",
+   "reqd": 1
+  },
+  {
+   "fieldname": "physical_shop",
+   "fieldtype": "Link",
+   "label": "Physical shop",
+   "options": "Shop"
+  },
+  {
+   "fieldname": "route",
+   "fieldtype": "Data",
+   "label": "Route"
+  },
+  {
+   "fieldname": "is_published",
+   "fieldtype": "Data",
+   "label": "Is Published?"
+  }
+ ],
+ "grid_page_length": 50,
+ "has_web_view": 1,
+ "index_web_pages_for_search": 1,
+ "is_published_field": "is_published",
+ "links": [],
+ "modified": "2025-12-15 10:38:31.172088",
+ "modified_by": "Administrator",
+ "module": "Airport shop manager",
+ "name": "Shop Contract",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "route": "Shop",
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -167,6 +167,12 @@ app_license = "mit"
 # 	],
 # }
 
+scheduler_events = {
+    "all": [
+        "airplane_mode.tasks.tenant_payment_reminder"
+    ],
+}
+
 # Testing
 # -------
 

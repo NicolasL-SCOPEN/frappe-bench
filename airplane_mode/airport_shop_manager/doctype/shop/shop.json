@@ -1,0 +1,116 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:{airport_code}-{shop_number}",
+ "creation": "2025-12-12 13:36:59.856151",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "shop_tab",
+  "airport",
+  "airport_code",
+  "shop_number",
+  "physical_properties_section",
+  "area",
+  "column_break_dbjf",
+  "floor",
+  "section_break_kskh",
+  "rent_amount",
+  "available_for_lease"
+ ],
+ "fields": [
+  {
+   "fieldname": "shop_tab",
+   "fieldtype": "Tab Break",
+   "label": "Shop"
+  },
+  {
+   "fieldname": "shop_number",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Shop number",
+   "reqd": 1
+  },
+  {
+   "fieldname": "physical_properties_section",
+   "fieldtype": "Section Break",
+   "label": "Physical properties"
+  },
+  {
+   "fieldname": "area",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Area (m\u00b2)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_dbjf",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "floor",
+   "fieldtype": "Select",
+   "label": "Floor",
+   "options": "1st\n2nd\n3rd\n4th",
+   "reqd": 1
+  },
+  {
+   "fieldname": "airport",
+   "fieldtype": "Link",
+   "label": "Airport",
+   "options": "Airport"
+  },
+  {
+   "fetch_from": "airport.code",
+   "fieldname": "airport_code",
+   "fieldtype": "Data",
+   "label": "Airport Code",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_kskh",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "rent_amount",
+   "fieldtype": "Currency",
+   "label": "Rent amount",
+   "non_negative": 1,
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "available_for_lease",
+   "fieldtype": "Check",
+   "label": "Available for lease"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-12-12 15:02:20.644382",
+ "modified_by": "Administrator",
+ "module": "Airport shop manager",
+ "name": "Shop",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

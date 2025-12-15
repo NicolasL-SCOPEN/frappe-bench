@@ -1,0 +1,87 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:Reicept-{shop}-{payment_date}",
+ "creation": "2025-12-12 13:59:49.858681",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "sh",
+  "tenant",
+  "shop_name",
+  "section_break_zehu",
+  "payment_date",
+  "column_break_xvst",
+  "amount"
+ ],
+ "fields": [
+  {
+   "fieldname": "payment_date",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Payment date"
+  },
+  {
+   "fieldname": "column_break_xvst",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "sh.rent_amount",
+   "fieldname": "amount",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_zehu",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "sh",
+   "fieldtype": "Link",
+   "label": "Contract",
+   "options": "Shop Contract"
+  },
+  {
+   "fetch_from": "sh.tenant",
+   "fieldname": "tenant",
+   "fieldtype": "Data",
+   "label": "Tenant"
+  },
+  {
+   "fetch_from": "sh.shop_name",
+   "fieldname": "shop_name",
+   "fieldtype": "Data",
+   "label": "Shop name"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-12-12 15:20:08.084729",
+ "modified_by": "Administrator",
+ "module": "Airport shop manager",
+ "name": "Rental payment",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

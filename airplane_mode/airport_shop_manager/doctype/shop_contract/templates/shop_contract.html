@@ -1,0 +1,21 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+	<div class="my-4">{{ shop_name }}</div>
+	<div class="card mt-4" style="width: 18rem;">
+		<div class="card-header">Shop Details</div>
+		<div class="card-body">
+			<ul>
+			{#{% set shop_contract, shop_category, physical_shop, tenant = frappe.db.get_value('Shop Contract', shop_contract, ['shop_name', 'shop_category', 'physical_shop', 'tenant']) %}#}
+			{% set shop, airport, floor = frappe.db.get_value('Shop', physical_shop, ['name', 'airport', 'floor']) %}
+
+				<li class="small text-muted">Category: {{ shop_category }}</li>
+				<li class="small text-muted">Airport: {{ shop }}</li>
+				<li class="small text-muted">Airport: {{ airport }}</li>
+				<li class="small text-muted">Tenant: {{ tenant }}</li>
+			</ul>
+			<a href="rent-shop/new?$shop={{ shop }}" class="btn btn-primary btn-block">Rent this shop !</a>
+		</div>
+	</div>
+
+{% endblock %}
